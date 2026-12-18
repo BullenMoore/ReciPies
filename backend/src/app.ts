@@ -24,11 +24,17 @@ app.get('/api/recipes', async (req: Request, res: Response) => {
 
 app.get('/api/recipe', async (req: Request, res: Response) => {
 
-  const folder = req.query.path as string;
+  try {
+    const folder = req.query.path as string;
 
-  const result = await recipeService.getRecipe(folder);
+    const result = await recipeService.getRecipe(folder);
 
-  res.json(result);
+    res.json(result);
+
+  } catch (e) {
+    res.json(e);
+  }
+
 });
 
 app.listen(3000);

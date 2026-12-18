@@ -1,0 +1,13 @@
+This file is temporary and is used to write down my ideas and things I want to implement without openning issues in the repo.
+These are mostly abstract things or overall ideas, or something that should come with as a basis,
+like scaling of ingredients in the frontend.
+
+- Scaling
+- Components for metadata
+- Components for ingredient, equipment, time, etc. in text
+- Components for ingredient table (ingredient list)
+
+- Setup and usage (Docker, .exe, .deb, etc.)
+- Cookies in frontend for conversions and language
+- Startup script for developers?
+- Development environment setup guide
