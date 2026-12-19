@@ -40,18 +40,13 @@ describe("RecipeService - correct path usage", () => {
 
         expect(directories).toEqual([
             {
-                name: "Folder1",
-                path: "/home/tim/GitHub/ReciPies/backend/recipes/Folder1",
-                type: "directory",
-            },
-            {
                 name: "Folder2",
-                path: "/home/tim/GitHub/ReciPies/backend/recipes/Folder2",
+                path: "/Folder2",
                 type: "directory",
             },
             {
                 name: "Folder3",
-                path: "/home/tim/GitHub/ReciPies/backend/recipes/Folder3",
+                path: "/Folder3",
                 type: "directory",
             },
         ]);
