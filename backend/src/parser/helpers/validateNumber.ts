@@ -1,4 +1,4 @@
-import {RecipeParseError} from "../../model/Errors.ts";
+import { RecipeParseError } from "../../model/Errors.ts";
 
 export function validateNumber(
     value: string,

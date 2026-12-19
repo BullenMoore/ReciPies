@@ -14,7 +14,7 @@ export function parseDegrees(
     if (openBracket === -1) {
         throw new RecipeParseError(
             `Missing opening brace: ${text}`,
-            `The ingredient is missing "{".`,
+            `The degrees is missing a "{".`,
             line
         );
     }
@@ -22,7 +22,7 @@ export function parseDegrees(
     if (closeBracket === -1) { //TODO: This check is useless as parseLine -> findElementEnd does this.
         throw new RecipeParseError(
             `Missing closing brace: ${text}`,
-            `The ingredient is missing "}".`,
+            `The degrees is missing a "}".`,
             line
         );
     }

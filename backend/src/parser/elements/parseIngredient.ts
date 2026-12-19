@@ -14,7 +14,7 @@ export function parseIngredient(
     if (openBracket === -1) {
         throw new RecipeParseError(
             `Missing opening brace: ${text}`,
-            `The ingredient is missing "{".`,
+            `The ingredient is missing a "{".`,
             line
         );
     }
@@ -22,7 +22,7 @@ export function parseIngredient(
     if (closeBracket === -1) { //TODO: This check my useless as parseLine -> findElementEnd does this.
         throw new RecipeParseError(
             `Missing closing brace: ${text}`,
-            `The ingredient is missing "}".`,
+            `The ingredient is missing a "}".`,
             line
         );
     }

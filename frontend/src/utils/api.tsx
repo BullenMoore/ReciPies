@@ -5,9 +5,11 @@ export async function getDirectories(path = "") {
         `${API_URL}/directories?path=${encodeURIComponent(path)}`
     );
 
-    if (!response.ok) throw new Error("Failed to fetch directories");
+    const data = await response.json();
 
-    return response.json();
+    if (!response.ok) throw data;
+
+    return data;
 }
 
 export async function getRecipes(path = "") {
@@ -15,9 +17,11 @@ export async function getRecipes(path = "") {
         `${API_URL}/recipes?path=${encodeURIComponent(path)}`
     );
 
-    if (!response.ok) throw new Error("Failed to fetch recipes");
+    const data = await response.json();
 
-    return response.json();
+    if (!response.ok) throw data;
+
+    return data;
 }
 
 export async function getRecipe(path: string) {
@@ -25,7 +29,9 @@ export async function getRecipe(path: string) {
         `${API_URL}/recipe?path=${encodeURIComponent(path)}`
     );
 
-    if (!response.ok) throw new Error("Failed to fetch recipe");
+    const data = await response.json();
 
-    return response.json();
+    if (!response.ok) throw data;
+
+    return data;
 }
