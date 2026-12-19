@@ -1,12 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import { encodePath } from "../utils/paths";
 
-function RecipeCard({ item }) {
+import type { RecipeFile } from "../../../shared/DirectoryEntry.ts";
+
+function RecipeCard({ file }: { file: RecipeFile }) {
     const navigate = useNavigate();
-    const recipe = item.recipe;
+    const recipe = file.recipe;
 
     function handleClick() {
-        navigate(`/recipe/${encodePath(item.path)}`);
+        navigate(`/recipe/${encodePath(file.path)}`);
     }
 
     return (
@@ -14,8 +16,8 @@ function RecipeCard({ item }) {
             <h3>{recipe.title}</h3>
             <p>{recipe.description}</p>
             <p>Servings: {recipe.servings}</p>
-            <p>Prep time: {recipe.prep_time}</p>
-            <p>Cook time: {recipe.cook_time}</p>
+            <p>Prep time: {recipe.time.prep}</p>
+            <p>Cook time: {recipe.time.cook}</p>
         </div>
     );
 }

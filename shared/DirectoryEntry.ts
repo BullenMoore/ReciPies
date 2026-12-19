@@ -1,4 +1,4 @@
-import {Recipe} from "../model/Recipe";
+import {Recipe} from "../backend/src/model/Recipe";
 
 export interface RecipeDirectory {
     type: "directory";

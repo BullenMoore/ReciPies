@@ -1,25 +1,26 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { getDirectories, getRecipes } from "../utils/api";
-
 import DirectoryCard from "../components/DirectoryCard";
 import RecipeCard from "../components/RecipeCard";
 
+import { getDirectories, getRecipes } from "../utils/api";
 import { normalizePath } from "../utils/paths";
+import { getErrorMessage } from "../utils/errors";
+
+import type { RecipeDirectory, RecipeFile } from "../../../shared/DirectoryEntry.ts";
+
 
 export default function BrowsingPage() {
     const { "*": routePath = "" } = useParams();
 
-    // Convert the URL path into the backend path.
-    // /browse/Folder2 becomes /Folder2.
     const path = normalizePath(routePath);
 
-    const [directories, setDirectories] = useState([]);
-    const [recipes, setRecipes] = useState([]);
+    const [directories, setDirectories] = useState<RecipeDirectory[]>([]);
+    const [recipes, setRecipes] = useState<RecipeFile[]>([]);
 
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         async function fetchContents() {
@@ -27,7 +28,7 @@ export default function BrowsingPage() {
             setError(null);
 
             try {
-                // Both APIs receive exactly the same path.
+                // Both APIs receive the same path
                 const [directoryData, recipeData] = await Promise.all([
                     getDirectories(path),
                     getRecipes(path)
@@ -37,7 +38,7 @@ export default function BrowsingPage() {
                 setRecipes(recipeData);
 
             } catch (err) {
-                setError(err.message);
+                setError(getErrorMessage(err));
 
             } finally {
                 setLoading(false);
@@ -76,7 +77,7 @@ export default function BrowsingPage() {
                 {recipes.map((recipe) => (
                     <RecipeCard
                         key={recipe.path}
-                        item={recipe}
+                        file={recipe}
                     />
                 ))}
 

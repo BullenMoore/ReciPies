@@ -1,6 +1,6 @@
-import type { RecipeDirectory, RecipeFile } from "./DirectoryEntry";
+import type { RecipeDirectory, RecipeFile } from "../../../shared/DirectoryEntry.ts";
 
-import {parseRecipe} from "../parser/parseRecipe.ts";
+import { parseRecipe } from "../parser/parseRecipe.ts";
 
 // @ts-ignore
 import { promises as fs } from "node:fs";
@@ -24,7 +24,7 @@ export class RecipeService {
 
         for (const file of files) {
 
-            const dirRequestedPath = `${requestedPath}/${file.name}`;
+            //const dirRequestedPath = `${requestedPath}/${file.name}`;
             const dirRelativePath = `${relativePath}/${file.name}`;
 
             // Directories
