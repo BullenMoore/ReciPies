@@ -2,12 +2,18 @@ This file is temporary and is used to write down my ideas and things I want to i
 These are mostly abstract things or overall ideas, or something that should come with as a basis,
 like scaling of ingredients in the frontend.
 
+Frontend stuff
 - Scaling
 - Components for metadata
 - Components for ingredient, equipment, time, etc. in text
 - Components for ingredient table (ingredient list)
 
+Installation and development stuff
 - Setup and usage (Docker, .exe, .deb, etc.)
 - Cookies in frontend for conversions and language
 - Startup script for developers?
 - Development environment setup guide
+
+Maintain and standards stuff
+- Go over all backend tests. Coverage, standards, etc.
+- Implement tests for the frontend. API failure, etc.
