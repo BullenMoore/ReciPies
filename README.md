@@ -33,18 +33,23 @@ TBA
 ## Environment setup
 If you are a developer that would like to work in this project this section describes
 how to setup the developer environment. The environment consists of (for now) 2 parts, 
-a backend and a frontend.
+a backend and a frontend. I highly recommend to have two terminals open when developing 
+in this project, as you essentially handle two separate components at the same time.
 
 ### Requirements
- - nodeJS
+ - Node.js
+
+### Setup
+Clone the project and navigate to the root of it.
+
+Before running the application you need to install all necessary packages. This is done 
+by navigating to the components root directories (backend and frontend) where the package.json 
+files are and running `npm ci`. This should install everything you need, if it doesn't, 
+report it as an issue.
 
 ### Running
-As both parts run in node they can both be started with 
-```bash
-npm run dev
-```
-in their respective directories, or you could use the start developer script included
-in the root of the project.
+Running the environment is done with `npm run dev` in the components root directories,
+same terminals as in [setup](#setup).
 
 ## Contributing
 Contributing is greatly appreciated, but please read the [contributing guidelines](#CONTRIBUTING.md) before doing so.

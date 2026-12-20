@@ -17,3 +17,4 @@ Installation and development stuff
 Maintain and standards stuff
 - Go over all backend tests. Coverage, standards, etc.
 - Implement tests for the frontend. API failure, etc.
+- Go over all TODO marked comments
